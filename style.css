@@ -1,0 +1,99 @@
+/* Fellowship Quiz – Base Styles */
+
+/* ===============================
+   Variables
+   =============================== */
+:root {
+  --color-bg: #fdfcf5;       /* parchment background */
+  --color-text: #2e2a1e;     /* ink brown */
+  --color-accent: #c9a23f;   /* Rivendell Gold */
+  --color-btn: #3b2f1e;      /* dark brown for buttons */
+  --color-btn-hover: #c9a23f;
+  --font-main: 'Raleway', sans-serif;
+  --font-accent: 'IBM Plex Mono', monospace;
+}
+
+/* ===============================
+   Reset + Body
+   =============================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+/* ===============================
+   Quiz Layout
+   =============================== */
+.quiz-container {
+  background: white;
+  border: 2px solid var(--color-accent);
+  border-radius: 12px;
+  padding: 2rem;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.quiz-title {
+  font-family: var(--font-accent);
+  font-size: 1.8rem;
+  color: var(--color-accent);
+  margin-bottom: 1.5rem;
+}
+
+.btn-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.btn {
+  background-color: var(--color-btn);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn:hover {
+  background-color: var(--color-btn-hover);
+  color: var(--color-text);
+}
+
+.next-btn,
+.restart-btn {
+  margin-top: 1.5rem;
+  background-color: var(--color-accent);
+  color: var(--color-text);
+  font-weight: 600;
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.next-btn:hover,
+.restart-btn:hover {
+  background-color: var(--color-btn);
+  color: white;
+}
+
+.hide {
+  display: none;
+}
