@@ -1,38 +1,28 @@
 /* ===============================
-   Rivendell-Style Title Animation (Hex Mode)
+   Typography
    =============================== */
+:root {
+  --font-main: "IM Fell English SC", serif;
+  --font-accent: "Cinzel Decorative", serif;
+}
 
-.elvish-title {
-  font-family: "Cinzel Decorative", serif;
+body {
+  font-family: var(--font-main);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-accent);
+  font-weight: 600;
+  letter-spacing: 0.05em;
   color: var(--color-accent);
-  text-align: center;
-  text-shadow:
-    0 0 8px #e6ad20,
-    0 0 16px #e6ad20,
-    0 0 32px #e6ad20;
-  animation: rivendellGlow 5s ease-in-out infinite alternate;
 }
 
-@keyframes rivendellGlow {
-  0% {
-    text-shadow:
-      0 0 6px #e6ad20,
-      0 0 12px #e6ad20,
-      0 0 24px #e6ad20;
-    transform: scale(1);
-  }
-  50% {
-    text-shadow:
-      0 0 10px #ffdc64,
-      0 0 20px #ffdc64,
-      0 0 40px #ffdc64;
-    transform: scale(1.02);
-  }
-  100% {
-    text-shadow:
-      0 0 6px #e6ad20,
-      0 0 12px #e6ad20,
-      0 0 24px #e6ad20;
-    transform: scale(1);
-  }
+p, li, button {
+  font-family: var(--font-main);
+  font-size: clamp(1rem, 1.5vw, 1.5rem);
+  color: var(--color-text);
 }
+
+  
