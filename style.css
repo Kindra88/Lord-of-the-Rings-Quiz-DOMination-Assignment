@@ -190,6 +190,11 @@ body {
 body {
   font-family: "IM Fell English SC", serif;
   background-color: var(--color-bg);
+  background-image: url("/media/another-rough-old-and-worn-parchment-paper.jpg"); /* optional texture */
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-blend-mode: multiply; /* keeps it dark and integrated */
   color: var(--corn);
   display: flex;
   justify-content: center;
@@ -216,8 +221,12 @@ body {
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  transition: background 0.2s ease;
-  
+  transition: background 0.2s ease, transform 0.1s;
+}
+
+.start-btn:hover {
+  background-color: var(--sanguine-brown);
+  transform: scale(1.03);
 }
 
 /* ===============================
@@ -232,18 +241,17 @@ body {
   box-shadow: 0 4 15px rgba(0, 0, 0, 0.2);
   margin-top: 1.5rem;
   margin-left: 5rem;
-  animation: fadeIn 0.4s ease-in;
 }
 
 .quiz-title {
-  font-family: var(--font-accent);
+  font-family:"Cinzel Decorative", serif;
   font-size: 5rem;
   color: var(--corn);
   margin-bottom: 1.5rem;
 }
 
 #question   {
-font-size: 1.5rem; 
+font-size: 1.7rem; 
 }
 
 

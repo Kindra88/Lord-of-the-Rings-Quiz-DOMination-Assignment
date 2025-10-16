@@ -25,4 +25,9 @@ p, li, button {
   color: var(--color-text);
 }
 
+p, h1, h2, h3 {
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
+}
+
+
   
