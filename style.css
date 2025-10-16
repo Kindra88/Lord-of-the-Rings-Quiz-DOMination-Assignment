@@ -1,16 +1,23 @@
 /* Fellowship Quiz – Base Styles */
-
-/* ===============================
-   Variables
-   =============================== */
 :root {
-  --color-bg: #fdfcf5;       /* parchment background */
-  --color-text: #2e2a1e;     /* ink brown */
-  --color-accent: #c9a23f;   /* Rivendell Gold */
-  --color-btn: #3b2f1e;      /* dark brown for buttons */
-  --color-btn-hover: #c9a23f;
-  --font-main: 'Raleway', sans-serif;
-  --font-accent: 'IBM Plex Mono', monospace;
+  --color-bg: #33330e;           /* deep forest base (was parchment) */
+  --color-text: #e5deb9;         /* light parchment text (was ink brown) */
+  --color-accent: #e6ad20;       /* golden accent (was Rivendell gold) */
+  --color-btn: #4a4c21;          /* woodland green (was dark brown) */
+  --color-btn-hover: #e0a905;    /* bright gold highlight */
+  --color-border: #877129;       /* soft gold border tone */
+  --color-shadow: #91844a;       /* subtle olive shadow */
+  
+
+  --costa-del-sol: #625f29;
+  --tallow: #a6a78b;
+  --birch: #3e4026;
+  --bronzetone: #47430f;
+  
+   /* Glow layers for animation */
+  --color-glow: #e6ad20;         /* standard soft gold glow */
+  --color-glow-bright: #ffdc64;  /* luminous highlight gold */
+  
 }
 
 /* ===============================
@@ -23,7 +30,7 @@
 }
 
 body {
-  font-family: var(--font-main);
+  font-family: var(--color-btn-hover);
   background-color: var(--color-bg);
   color: var(--color-text);
   display: flex;
@@ -33,22 +40,45 @@ body {
   text-align: center;
 }
 
+.intro {
+  font-family: var(--font-main);
+  font-size: clamp(2rem, 2vw, 1rem);
+  color: var(--color-text);
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1;
+  padding-bottom: 3rem;
+}
+
+.start-btn{
+  background-color: var(--color-accent);
+  color: var(--color-text);
+  font-size:48px; 
+  padding: 0.7rem 2rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  
+}
+
 /* ===============================
    Quiz Layout
    =============================== */
-.quiz-container {
-  background: white;
+.quiz-box {
+  background:var(--tallow);
   border: 2px solid var(--color-accent);
-  border-radius: 12px;
-  padding: 2rem;
-  width: 90%;
+  border-radius: 25px;
+  padding: 6rem;
+  width: 100%;
   max-width: 600px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4 15px rgba(0, 0, 0, 0.2);
+  margin-top: 1.5rem;
+  animation: fadeIn 0.4s ease-in;
 }
 
 .quiz-title {
   font-family: var(--font-accent);
-  font-size: 1.8rem;
+  font-size: 5rem;
   color: var(--color-accent);
   margin-bottom: 1.5rem;
 }
