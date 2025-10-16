@@ -1,24 +1,182 @@
 /* Fellowship Quiz – Base Styles */
 :root {
-  --color-bg: #33330e;           /* deep forest base (was parchment) */
-  --color-text: #e5deb9;         /* light parchment text (was ink brown) */
-  --color-accent: #e6ad20;       /* golden accent (was Rivendell gold) */
-  --color-btn: #4a4c21;          /* woodland green (was dark brown) */
-  --color-btn-hover: #e0a905;    /* bright gold highlight */
-  --color-border: #877129;       /* soft gold border tone */
-  --color-shadow: #91844a;       /* subtle olive shadow */
-  
+ /* ================================================
+   FELLOWSHIP QUIZ – MASTER PALETTE CODEX
+   ================================================ */
 
-  --costa-del-sol: #625f29;
-  --tallow: #a6a78b;
-  --birch: #3e4026;
-  --bronzetone: #47430f;
-  
-   /* Glow layers for animation */
-  --color-glow: #e6ad20;         /* standard soft gold glow */
-  --color-glow-bright: #ffdc64;  /* luminous highlight gold */
-  
+  /* ===============================
+     MORDOR METALS & RING GLOW
+     =============================== */
+  --desert: #a86924;                /* base gold from Ring */
+  --sundance: #c6a959;              /* mid molten gold */
+  --muesli: #a98057;                /* bronze highlight */
+  --walnut: #6d431c;                /* engravings / deep metal */
+  --twine: #be9c66;                 /* reflection tone */
+  --chelsea-gem: #a25200;           /* fiery orange-gold */
+  --korma: #8b4c11;                 /* aged bronze */
+  --laser: #c9bf79;                 /* bright spell-gold */
+
+  /* aliases for active use */
+  --color-glow: var(--desert);
+  --color-glow-warm: var(--sundance);
+  --color-glow-bright: var(--laser);
+
+  /* ===============================
+     ROHAN & SHIRE GREENS (EARTHLY REALMS)
+     =============================== */
+  --pine-glade: #cacd95;            /* leaf highlight */
+  --tussock: #6b893f;               /* moss green */
+  --woodland: #4a4c21;              /* deep forest base */
+  --cabbage-pont: #4b583f;          /* elven evergreen */
+  --tiber: #06413b;                 /* deep root green */
+  --genoa: #17856c;                 /* water-meets-forest tone */
+  --watercourse: #076e5b;           /* hidden glade teal */
+  --silver-tree: #59ac91;           /* silvan shimmer */
+
+  /* ===============================
+     RIVENDELL & LÓRIEN LIGHTS
+     =============================== */
+  --havelock-blue: #60a9dd;         /* Rivendell air */
+  --calypso: #2f6b91;               /* moonlit water */
+  --steel-blue: #4a8ebd;            /* elven reflection */
+  --midnight: #01213d;              /* deep night sky */
+  --malibu: #7ac9f9;                /* starlight accent */
+  --chathams-blue: #104d7b;         /* shadowed water */
+  --tarawera: #09374f;              /* ancient elven metal */
+  --bali-hai: #7c94a7;              /* moonstone grey-blue */
+  --oxford-blue: #324652;           /* night marble tone */
+  --silverlight: #dbe7ef;           /* highlight for ethereal glow */
+
+  /* ===============================
+     MORIA & DWARVEN STONE PALETTE
+     =============================== */
+  --lynch: #607f93;                 /* stone reflection */
+  --aztec: #081313;                 /* black gate shadow */
+  --slate-gray: #6e8797;            /* carved rune slate */
+  --fjord: #3d5663;                 /* underlight blue-gray */
+  --nevada: #5e747f;                /* dusted granite */
+  --blue-bayoux: #556e7d;           /* cool stone core */
+  --pickled-bluewood: #273d48;      /* shadowed wall base */
+  --timber-green: #17282d;          /* dwarven depth */
+
+  /* ===============================
+     THE SHIRE & FELLOWSHIP TONES
+     =============================== */
+  --kabul: #6b4844;                 /* hobbit door brown */
+  --flint: #706660;                 /* cottage wood */
+  --sanguine-brown: #843d37;        /* hearth red-brown */
+  --mirage: #151527;                /* twilight contrast */
+  --rodeo-dust: #cebc9b;            /* parchment air */
+  --delta: #a6a59c;                 /* misted fog */
+  --oriental-pink: #c49b87;         /* elven skin tone */
+  --toast: #9c7569;                 /* rosy warm shadow */
+  --bitter: #83876f;                /* quiet neutral */
+
+  /* ===============================
+     MAP & PARCHMENT BASE
+     =============================== */
+  --shingle-fawn: #725734;          /* worn map edge */
+  --english-walnut: #433626;        /* deep inked line */
+  --eternity: #1d150b;              /* mountain ink */
+  --tobacco-brown: #7a6243;         /* aged parchment tone */
+  --quincy: #5f482d;                /* aged border trim */
+  --judge-gray: #564735;            /* compass rose tone */
+  --black-marlin: #322718;          /* outer border ink */
+  --go-ben: #786851;                /* shadowed crease */
+
+  /* ===============================
+     UNIVERSAL NEUTRALS & SHADOWS
+     =============================== */
+  --corn: #e0a905;                  /* highlight gold */
+  --kumera: #877129;                /* border gold */
+  --shadow: #91844a;                /* olive shadow */
+  --camouflage: #33330e;            /* main background */
+  --double-spanish-white: #e5deb9;  /* text parchment */
+  --tallow: #a6a78b;                /* neutral tone */
+  --birch: #3e4026;                 /* dark brown base */
+  --bronzetone: #47430f;            /* subtle metallic accent */
+  --costa-del-sol: #625f29;         /* supporting shadow */
+
+  /* ===============================
+     ALIASES (for easier theming)
+     =============================== */
+  --color-bg: var(--camouflage);
+  --color-text: var(--double-spanish-white);
+  --color-accent: var(--sundance);
+  --color-btn: var(--woodland);
+  --color-btn-hover: var(--corn);
+  --color-border: var(--kumera);
+  --color-shadow: var(--shadow);
 }
+
+/* ================================================
+   FELLOWSHIP QUIZ – REALM SELECTOR CHEAT BLOCK
+   Use these reference combos to theme sections.
+   ================================================ */
+
+/* RIVENDELL MODE – Elegant, luminous, cool blues */
+body.rivendell-mode {
+  --realm-bg: var(--oxford-blue);
+  --realm-text: var(--silverlight);
+  --realm-accent: var(--steel-blue);
+  --realm-border: var(--chathams-blue);
+  --realm-glow: var(--malibu);
+}
+
+/* LÓRIEN MODE – Moonlit trees, silver-green mystique */
+body.lorien-mode {
+  --realm-bg: var(--genoa);
+  --realm-text: var(--double-spanish-white);
+  --realm-accent: var(--silver-tree);
+  --realm-border: var(--watercourse);
+  --realm-glow: var(--color-glow-bright);
+}
+
+/* THE SHIRE MODE – Warm greens and hearthlight browns */
+body.shire-mode {
+  --realm-bg: var(--woodland);
+  --realm-text: var(--double-spanish-white);
+  --realm-accent: var(--tussock);
+  --realm-border: var(--pine-glade);
+  --realm-glow: var(--twine);
+}
+
+/* MORIA MODE – Cold stone, dwarven metal, blue-gray runes */
+body.moria-mode {
+  --realm-bg: var(--timber-green);
+  --realm-text: var(--bali-hai);
+  --realm-accent: var(--blue-bayoux);
+  --realm-border: var(--lynch);
+  --realm-glow: var(--nevada);
+}
+
+/* MORDOR MODE – Fire, shadow, and molten gold */
+body.mordor-mode {
+  --realm-bg: var(--black-marlin);
+  --realm-text: var(--laser);
+  --realm-accent: var(--chelsea-gem);
+  --realm-border: var(--walnut);
+  --realm-glow: var(--color-glow-bright);
+}
+
+/* MAP MODE – Aged parchment, warm inked lines */
+body.map-mode {
+  --realm-bg: var(--tobacco-brown);
+  --realm-text: var(--double-spanish-white);
+  --realm-accent: var(--english-walnut);
+  --realm-border: var(--quincy);
+  --realm-glow: var(--laser);
+}
+
+/* Default – Fellowship Balanced Theme */
+body {
+  --realm-bg: var(--camouflage);
+  --realm-text: var(--double-spanish-white);
+  --realm-accent: var(--sundance);
+  --realm-border: var(--kumera);
+  --realm-glow: var(--color-glow);
+}
+
 
 /* ===============================
    Reset + Body
@@ -69,7 +227,6 @@ body {
   border: 2px solid var(--color-accent);
   border-radius: 25px;
   padding: 6rem;
-  width: 100%;
   max-width: 600px;
   box-shadow: 0 4 15px rgba(0, 0, 0, 0.2);
   margin-top: 1.5rem;
