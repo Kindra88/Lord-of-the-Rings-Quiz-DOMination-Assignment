@@ -139,7 +139,7 @@ body.rivendell-mode {
 body.lorien-mode {
   --realm-bg: var(--genoa);
   --realm-text: var(--double-spanish-white);
-  --realm-accent: var(--tussock,var);
+  --realm-accent: var(--tussock);
   --realm-border: var(--watercourse);
   --realm-glow: var(--color-glow-bright);
 }
@@ -167,8 +167,8 @@ body.mordor-mode {
   --realm-bg: var(--black-marlin);
   --realm-text: var(--laser);
   --realm-accent: var(--crown-of-thorns);
-  --realm-border: var(--walnut);
-  --realm-glow: var(--color-glow-bright);
+  --realm-border: var(--quincy);
+  --realm-glow: var(--carrot-orange);
 }
 
 /* MAP MODE – Aged parchment, warm inked lines */
@@ -200,6 +200,13 @@ body {
 }
 
 body {
+  --color-bg: var(--realm-bg, var(--camouflage));
+  --color-text: var(--realm-text, var(--double-spanish-white));
+  --color-accent: var(--realm-accent, var(--sundance));
+  --color-border: var(--realm-border, var(--kumera));
+  --color-btn: var(--realm-accent, var(--woodland));
+  --color-btn-hover: var(--realm-glow, var(--corn));
+  
   font-family: "IM Fell English SC", serif;
   background-color: var(--color-bg);
   background-image: url("/media/another-rough-old-and-worn-parchment-paper.jpg"); /* optional texture */
@@ -213,13 +220,8 @@ body {
   align-items: center;
   height: 100vh;
   text-align: center;
+  transition: background-color 0.8s ease, color 0.8s ease;
   
-  --color-bg: var(--realm-bg, var(--camouflage));
-  --color-text: var(--realm-text, var(--double-spanish-white));
-  --color-accent: var(--realm-accent, var(--sundance));
-  --color-border: var(--realm-border, var(--kumera));
-  --color-btn: var(--realm-accent, var(--woodland));
-  --color-btn-hover: var(--realm-glow, var(--corn));
 }
 
 .intro {
@@ -270,6 +272,13 @@ body {
 
 #question   {
 font-size: 2rem; 
+font-family: "Cinzel Decorative", serif;
+  color: var(--corn);
+  text-shadow:
+    0 0 20px var(--realm-glow),
+    0 0 32px var(--realm-accent),
+    0 0 32px var(--realm-glow);
+  animation: scoreFadeIn 2.5s ease forwards;
 }
 
 
@@ -300,11 +309,12 @@ font-size: 2rem;
 .next-btn,
 .restart-btn {
   margin-top: 1.5rem;
+  margin-left: 3rem;
   background-color: var(--corn);
   color: var(--costa-del-sol);
   font-weight: 700;
   font-size: 1.7rem;
-  padding: 2rem 5rem;
+  padding: 2.1rem 5rem;
   border-radius: 8px, var(--corn);
   cursor: pointer;
 }
@@ -315,6 +325,73 @@ font-size: 2rem;
   color: white;
 }
 
+/* === Answer Glow Effects === */
+.correct {
+  background-color: var(--realm-accent);
+  color: var(--realm-text);
+  box-shadow: 0 0 15px var(--realm-glow);
+  animation: correctPulse 0.8s ease-in-out;
+}
+
+.wrong {
+  background-color: #5a0a0a;
+  color: #ffd5b5;
+  box-shadow: 0 0 10px #5a0a0a;
+  animation: wrongFlash 0.6s ease-in-out;
+}
+
+@keyframes correctPulse {
+  0%   { transform: scale(1);   box-shadow: 0 0 5px var(--realm-glow); }
+  50%  { transform: scale(1.05); box-shadow: 0 0 25px var(--realm-glow); }
+  100% { transform: scale(1);   box-shadow: 0 0 10px var(--realm-glow); }
+}
+
+@keyframes wrongFlash {
+  0%,100% { filter: brightness(1); }
+  50%     { filter: brightness(2); }
+}
+
+/* === Final Score Runes === */
+.final-score {
+  font-family: "Cinzel Decorative", serif;
+  color: var(--corn);
+  text-shadow:
+    0 0 20px var(--realm-glow),
+    0 0 32px var(--realm-accent),
+    0 0 32px var(--realm-glow);
+    opacity: 0;
+
+  animation: scoreFadeIn 2.5s ease forwards, 
+  finalGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes scoreFadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes finalGlow {
+  0% {
+    text-shadow:
+      0 0 15px var(--realm-glow),
+      0 0 25px var(--realm-accent),
+      0 0 35px var(--realm-glow);
+  }
+  50% {
+    text-shadow:
+      0 0 25px var(--realm-glow),
+      0 0 40px var(--realm-accent),
+      0 0 55px var(--realm-glow);
+  }
+  100% {
+    text-shadow:
+      0 0 15px var(--realm-glow),
+      0 0 25px var(--realm-accent),
+      0 0 35px var(--realm-glow);
+  }
+}
+
+
 /* Rivendell-Style Title Animation 
    =============================== */
 
@@ -323,9 +400,9 @@ font-size: 2rem;
   color: var(--color-accent);
   text-align: center;
   text-shadow:
-    0 0 8px #e6ad20,
-    0 0 16px #e6ad20,
-    0 0 32px #e6ad20;
+    0 -1px 4px #bda76f,
+    0 -2 10px #e6b63c,
+    0 -10 20px #c5910e;
   animation: rivendellGlow 5s ease-in-out infinite alternate;
 }
 
@@ -333,8 +410,8 @@ font-size: 2rem;
   0% {
     text-shadow:
       0 0 6px #e6ad20,
-      0 0 12px #e6ad20,
-      0 0 24px #e6ad20;
+      0 0 12px #e8ab12,
+      0 0 24px #a5771a;
     transform: scale(1);
   }
   50% {

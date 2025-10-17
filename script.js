@@ -157,9 +157,11 @@ function showQuestion() {
     const button = document.createElement("button");
     button.textContent = answer.text;
     button.classList.add("btn");
-    if (answer.correct) button.dataset.correct = answer.correct;
-    button.addEventListener("click", selectAnswer)
-    answerButtons.appendChild(button)
+    if (answer.correct) {
+      button.dataset.correct = answer.correct;
+    }
+    button.addEventListener("click", selectAnswer);
+    answerButtons.appendChild(button);
   });
 }
 
@@ -215,9 +217,14 @@ function showQuestion() {
     function showScore() {
       resetState();
       questionElement.textContent = `You scored ${score} out of ${questions.length} in your Middle-earth journey!`;
+      
+      questionElement.classList.remove("final-score");
+      void questionElement.offsetWidth; // reflow hack: resets animation
+      questionElement.classList.add("final-score");
+
       nextButton.textContent = "Play Again";
       nextButton.style.display = "block";
-      nextButton.addEventListener("click", startQuiz);
+      nextButton.onclick = startQuiz;
     }
 
     // Event Listener
