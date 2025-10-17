@@ -15,7 +15,19 @@
   --chelsea-gem: #a25200;           /* fiery orange-gold */
   --korma: #8b4c11;                 /* aged bronze */
   --laser: #c9bf79;                 /* bright spell-gold */
-
+--fuel-yellow: #efb22a;
+--crown-of-thorns: #842326;
+--danube: #6b90cc;
+--carrot-orange: #eb8721;
+--calico: #dcc18a;
+--mexican-red: #b12223;
+--buccaneer: #5e3431;
+--quill-gray: #d7d6d1;
+--shuttle-gray: #5d646d;
+--akaroa: #dcd7b5;
+--zorba: #99968f;
+--verdigris: #555534;
+  
   /* aliases for active use */
   --color-glow: var(--desert);
   --color-glow-warm: var(--sundance);
@@ -127,16 +139,16 @@ body.rivendell-mode {
 body.lorien-mode {
   --realm-bg: var(--genoa);
   --realm-text: var(--double-spanish-white);
-  --realm-accent: var(--silver-tree);
+  --realm-accent: var(--tussock,var);
   --realm-border: var(--watercourse);
   --realm-glow: var(--color-glow-bright);
 }
 
 /* THE SHIRE MODE – Warm greens and hearthlight browns */
 body.shire-mode {
-  --realm-bg: var(--woodland);
+  --realm-bg: var(--verdigris);
   --realm-text: var(--double-spanish-white);
-  --realm-accent: var(--tussock);
+  --realm-accent: var(--shuttle-gray);
   --realm-border: var(--pine-glade);
   --realm-glow: var(--twine);
 }
@@ -147,14 +159,14 @@ body.moria-mode {
   --realm-text: var(--bali-hai);
   --realm-accent: var(--blue-bayoux);
   --realm-border: var(--lynch);
-  --realm-glow: var(--nevada);
+  --realm-glow: var(--chathams-blue);
 }
 
 /* MORDOR MODE – Fire, shadow, and molten gold */
 body.mordor-mode {
   --realm-bg: var(--black-marlin);
   --realm-text: var(--laser);
-  --realm-accent: var(--chelsea-gem);
+  --realm-accent: var(--crown-of-thorns);
   --realm-border: var(--walnut);
   --realm-glow: var(--color-glow-bright);
 }
@@ -163,7 +175,7 @@ body.mordor-mode {
 body.map-mode {
   --realm-bg: var(--tobacco-brown);
   --realm-text: var(--double-spanish-white);
-  --realm-accent: var(--english-walnut);
+  --realm-accent: var(--crown-of-thorns);
   --realm-border: var(--quincy);
   --realm-glow: var(--laser);
 }
@@ -201,6 +213,13 @@ body {
   align-items: center;
   height: 100vh;
   text-align: center;
+  
+  --color-bg: var(--realm-bg, var(--camouflage));
+  --color-text: var(--realm-text, var(--double-spanish-white));
+  --color-accent: var(--realm-accent, var(--sundance));
+  --color-border: var(--realm-border, var(--kumera));
+  --color-btn: var(--realm-accent, var(--woodland));
+  --color-btn-hover: var(--realm-glow, var(--corn));
 }
 
 .intro {
@@ -233,12 +252,11 @@ body {
    Quiz Layout
    =============================== */
 .quiz-box {
-  background:var(--black-marlin);
+  background:var(--camouflage);
   border: 2px solid var(--color-accent);
   border-radius: 25px;
   padding: 6rem;
   max-width: 600px;
-  box-shadow: 0 4 15px rgba(0, 0, 0, 0.2);
   margin-top: 1.5rem;
   margin-left: 5rem;
 }
