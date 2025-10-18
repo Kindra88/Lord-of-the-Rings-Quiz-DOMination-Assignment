@@ -46,54 +46,53 @@ const questions = [
 		],
 	},
 ]
-   
-   /* === LORD OF THE RINGS QUIZ LOGIC  === */
 
-// Connect HTML elements// 
+/* === LORD OF THE RINGS QUIZ LOGIC  === */
+
+// Connect HTML elements//
 const questionElement = document.getElementById("question")
- const answerButtons = document.getElementById("answer-buttons")
- const nextButton = document.getElementById("next-btn")
+const answerButtons = document.getElementById("answer-buttons")
+const nextButton = document.getElementById("next-btn")
 console.log(questionElement, answerButtons, nextButton)
 
- 
 // Track current question and score
-let currentQuestionIndex = 0;
-let score = 0;
+let currentQuestionIndex = 0
+let score = 0
 
 // Start the quiz
 function startQuiz() {
-  currentQuestionIndex = 0;
-  score = 0;
-  nextButton.innerText = "Next";
-  showQuestion();
+	currentQuestionIndex = 0
+	score = 0
+	nextButton.innerText = "Next"
+	showQuestion()
 }
 
 /*Theme combo sections */
 /* RIVENDELL MODE – Elegant, luminous, cool blues */
 const rivendellMode = {
-  className: "rivendell-mode",
-  description: "Elegant, luminous, cool blues ",
-};
+	className: "rivendell-mode",
+	description: "Elegant, luminous, cool blues ",
+}
 
 const lorienMode = {
-  className: "lorien-mode",
-  description: "Moonlit trees, silver-green mystique",
-};
+	className: "lorien-mode",
+	description: "Moonlit trees, silver-green mystique",
+}
 
 const shireMode = {
-  className: "shire-mode",
-  description: "Warm greens and hearthlight browns",
-};
+	className: "shire-mode",
+	description: "Warm greens and hearthlight browns",
+}
 
 const moriaMode = {
-  className: "moria-mode",
-  description: "cold stone, dwarven metal, blue-grey runes",
-};
+	className: "moria-mode",
+	description: "cold stone, dwarven metal, blue-grey runes",
+}
 
 const mordorMode = {
-  className: "mordor-mode", description: "Fire, shadow, and molten gold"
-};
-
+	className: "mordor-mode",
+	description: "Fire, shadow, and molten gold",
+}
 
 // Display question and answers
 function shuffleArray(array) {
@@ -107,136 +106,132 @@ function shuffleArray(array) {
 
 // All realm class names we might apply to <body>
 const ALL_REALM_CLASSES = [
-  "rivendell-mode",
-  "lorien-mode",
-  "shire-mode",
-  "moria-mode",
-  "mordor-mode",
-];
+	"rivendell-mode",
+	"lorien-mode",
+	"shire-mode",
+	"moria-mode",
+	"mordor-mode",
+]
 
 // Switch the active realm on <body>
 function applyMode(mode) {
-  if (!mode || !mode.className) return; // safety guard
+	if (!mode || !mode.className) return // safety guard
 
-  // Remove any previous realm class
-  document.body.classList.remove(...ALL_REALM_CLASSES);
+	// Remove any previous realm class
+	document.body.classList.remove(...ALL_REALM_CLASSES)
 
-  // Add the new realm class
-  document.body.classList.add(mode.className);
+	// Add the new realm class
+	document.body.classList.add(mode.className)
 }
-
 
 function showQuestion() {
-  resetState();
+	resetState()
 
-  const currentQuestion = questions[currentQuestionIndex]
-  questionElement.textContent = currentQuestion.question;
-  
-  if (currentQuestionIndex === 0) applyMode(rivendellMode);
-  if (currentQuestionIndex === 1) applyMode(moriaMode);
-  if (currentQuestionIndex === 2) applyMode(lorienMode);
-  if (currentQuestionIndex === 3) applyMode(shireMode);
-  if (currentQuestionIndex === 4) applyMode(mordorMode);
+	const currentQuestion = questions[currentQuestionIndex]
+	questionElement.textContent = currentQuestion.question
 
-  /*🎨 Scene background (optional) */
-  
-  if (currentQuestion.background) {
-    document.body.style.backgroundImage = currentQuestion.background;
-    document.body.style.backgroundSize = "cover";
-    document.body.style.backgroundPosition = "center";
-    document.body.style.transition = "background 0.8s ease-in-out";
-  }
-  
+	if (currentQuestionIndex === 0) applyMode(rivendellMode)
+	if (currentQuestionIndex === 1) applyMode(moriaMode)
+	if (currentQuestionIndex === 2) applyMode(lorienMode)
+	if (currentQuestionIndex === 3) applyMode(shireMode)
+	if (currentQuestionIndex === 4) applyMode(mordorMode)
 
-  // 🎲 Shuffle answers for randomness
-  const shuffledAnswers = [...currentQuestion.answers];
-  shuffleArray(shuffledAnswers);
+	/*🎨 Scene background (optional) */
 
-  // Create buttons dynamically for each answer
-  shuffledAnswers.forEach((answer) => {
-    const button = document.createElement("button");
-    button.textContent = answer.text;
-    button.classList.add("btn");
-    if (answer.correct) {
-      button.dataset.correct = answer.correct;
-    }
-    button.addEventListener("click", selectAnswer);
-    answerButtons.appendChild(button);
-  });
+	if (currentQuestion.background) {
+		document.body.style.backgroundImage = currentQuestion.background
+		document.body.style.backgroundSize = "cover"
+		document.body.style.backgroundPosition = "center"
+		document.body.style.transition = "background 0.8s ease-in-out"
+	}
+
+	// 🎲 Shuffle answers for randomness
+	const shuffledAnswers = [...currentQuestion.answers]
+	shuffleArray(shuffledAnswers)
+
+	// Create buttons dynamically for each answer
+	shuffledAnswers.forEach((answer) => {
+		const button = document.createElement("button")
+		button.textContent = answer.text
+		button.classList.add("btn")
+		if (answer.correct) {
+			button.dataset.correct = answer.correct
+		}
+		button.addEventListener("click", selectAnswer)
+		answerButtons.appendChild(button)
+	})
 }
 
-    // Reset for next question
-    function resetState() {
-      nextButton.style.display = "none";
-      while (answerButtons.firstChild) {
-        answerButtons.removeChild(answerButtons.firstChild);
-      }
-    }
+// Reset for next question
+function resetState() {
+	nextButton.style.display = "none"
+	while (answerButtons.firstChild) {
+		answerButtons.removeChild(answerButtons.firstChild)
+	}
+}
 
-    // Handle user answer click
-    function selectAnswer(e) {
-      const selectedBtn = e.target;
-      const correct = selectedBtn.dataset.correct === "true";
+// Handle user answer click
+function selectAnswer(e) {
+	const selectedBtn = e.target
+	const correct = selectedBtn.dataset.correct === "true"
 
-      if (correct) {
-        selectedBtn.classList.add("correct");
-        score++;
-      } else {
-        selectedBtn.classList.add("wrong");
-      }
+	if (correct) {
+		selectedBtn.classList.add("correct")
+		score++
+	} else {
+		selectedBtn.classList.add("wrong")
+	}
 
-      // Mark all buttons for visual feedback
-      Array.from(answerButtons.children).forEach(button => {
-        setStatusClass(button, button.dataset.correct === "true");
-      });
+	// Mark all buttons for visual feedback
+	Array.from(answerButtons.children).forEach((button) => {
+		setStatusClass(button, button.dataset.correct === "true")
+	})
 
-      nextButton.style.display = "block";
-    }
+	nextButton.style.display = "block"
+}
 
-    // Apply color state
-    function setStatusClass(element, correct) {
-      element.classList.remove("correct", "wrong");
-      if (correct) {
-        element.classList.add("correct");
-      } else {
-        element.classList.add("wrong");
-      }
-    }
+// Apply color state
+function setStatusClass(element, correct) {
+	element.classList.remove("correct", "wrong")
+	if (correct) {
+		element.classList.add("correct")
+	} else {
+		element.classList.add("wrong")
+	}
+}
 
-    // Move to next question or show score
-    function handleNextButton() {
-      currentQuestionIndex++;
-      if (currentQuestionIndex < questions.length) {
-        showQuestion();
-      } else {
-        showScore();
-      }
-    }
+// Move to next question or show score
+function handleNextButton() {
+	currentQuestionIndex++
+	if (currentQuestionIndex < questions.length) {
+		showQuestion()
+	} else {
+		showScore()
+	}
+}
 
-    // Display final score
-    function showScore() {
-      resetState();
-      questionElement.textContent = `You scored ${score} out of ${questions.length} in your Middle-earth journey!`;
-      
-      questionElement.classList.remove("final-score");
-      void questionElement.offsetWidth; // reflow hack: resets animation
-      questionElement.classList.add("final-score");
+// Display final score
+function showScore() {
+	resetState()
+	questionElement.textContent = `You scored ${score} out of ${questions.length} in your Middle-earth journey!`
 
-      nextButton.textContent = "Play Again";
-      nextButton.style.display = "block";
-      nextButton.onclick = startQuiz;
-    }
+	questionElement.classList.remove("final-score")
+	void questionElement.offsetWidth // reflow hack: resets animation
+	questionElement.classList.add("final-score")
 
-    // Event Listener
-    nextButton.addEventListener("click", () => {
-      if (currentQuestionIndex < questions.length) {
-        handleNextButton();
-      } else {
-        startQuiz();
-      }
-    });
+	nextButton.textContent = "Play Again"
+	nextButton.style.display = "block"
+	nextButton.onclick = startQuiz
+}
 
-    // Initialize quiz
-    startQuiz()
-  
+// Event Listener
+nextButton.addEventListener("click", () => {
+	if (currentQuestionIndex < questions.length) {
+		handleNextButton()
+	} else {
+		startQuiz()
+	}
+})
 
+// Initialize quiz
+startQuiz()

@@ -1,0 +1,13 @@
+{
+	"configurations": [
+		
+		
+		{
+			"type": "chrome",
+			"request": "launch",
+			"name": "Launch Fellowship Quiz in Chrome",
+			"file": "${workspaceFolder}/index.html",
+			"webRoot": "${workspaceFolder}"
+		}
+	]
+}
