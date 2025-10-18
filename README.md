@@ -23,3 +23,4 @@ Answer the questions and test your Middle-earth knowledge!
 
 ✨ Author
 Created by Kindra as part of the DOMination JavaScript fundamentals assignment.
+"# Lord-of-the-Rings-Quiz-DOMination-Assignment" 
